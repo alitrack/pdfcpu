@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF 加密解密工具</title>
+  <meta name="description" content="基于 pdfcpu-wasm 的纯前端 PDF 加密解密应用，保护您的文档隐私">
+</head>
+<body>
+  <div id="app">
+    <!-- 应用标题 -->
+    <header class="app-header">
+      <h1>PDF 加密解密工具</h1>
+      <p class="subtitle">安全、快速、纯前端处理</p>
+    </header>
+
+    <!-- 隐私保护说明 -->
+    <div class="privacy-notice">
+      <p>🔒 您的文件仅在浏览器本地处理，不会上传到服务器，确保隐私安全</p>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+      <!-- 文件上传区域 -->
+      <section id="upload-section" class="upload-section">
+        <div class="upload-area" id="upload-area">
+          <div class="upload-icon">📄</div>
+          <h2>选择或拖拽 PDF 文件</h2>
+          <p>支持拖拽上传或点击选择文件</p>
+          <input type="file" id="file-input" accept=".pdf" hidden>
+          <button id="select-file-btn" class="btn btn-primary">选择文件</button>
+        </div>
+        
+        <!-- 文件信息显示 -->
+        <div id="file-info" class="file-info hidden">
+          <h3>文件信息</h3>
+          <div class="file-details">
+            <p><strong>文件名:</strong> <span id="file-name"></span></p>
+            <p><strong>文件大小:</strong> <span id="file-size"></span></p>
+            <p><strong>文件类型:</strong> <span id="file-type"></span></p>
+            <p id="encryption-status" class="encryption-status hidden">
+              <strong>加密状态:</strong> <span id="encryption-status-text"></span>
+            </p>
+          </div>
+          <div class="action-buttons">
+            <button id="encrypt-btn" class="btn btn-success">🔒 加密</button>
+            <button id="decrypt-btn" class="btn btn-warning">🔓 解密</button>
+            <button id="reset-btn" class="btn btn-secondary">重新选择</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 密码输入区域 -->
+      <section id="password-section" class="password-section hidden">
+        <div class="password-container">
+          <h3 id="password-title">设置加密参数</h3>
+          
+          <!-- 加密模式选择 -->
+          <div class="encryption-options">
+            <div class="option-group">
+              <label class="option-label">加密算法</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="encryption-mode" value="aes" checked>
+                  <span>AES (推荐)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="encryption-mode" value="rc4">
+                  <span>RC4 (兼容性)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="option-group">
+              <label class="option-label">密钥长度</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="key-length" value="256" checked>
+                  <span>256位 (最强)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="key-length" value="128">
+                  <span>128位 (标准)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="key-length" value="40">
+                  <span>40位 (兼容)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="option-group">
+              <label class="option-label">用户权限</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="permissions" value="none" checked>
+                  <span>无权限 (最严格)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="permissions" value="print">
+                  <span>仅打印</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="permissions" value="all">
+                  <span>完全权限</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 所有者密码 -->
+          <div class="password-group">
+            <label class="password-label">所有者密码 (必需)</label>
+            <div class="password-input-group">
+              <input type="password" id="owner-password" placeholder="设置所有者密码" class="password-input">
+              <button id="toggle-owner-password" class="btn-icon" title="显示/隐藏密码">👁️</button>
+            </div>
+            <div class="password-input-group">
+              <input type="password" id="owner-password-confirm" placeholder="确认所有者密码" class="password-input">
+              <button id="toggle-owner-password-confirm" class="btn-icon" title="显示/隐藏密码">👁️</button>
+            </div>
+            <div id="owner-password-strength" class="password-strength hidden">
+              <div class="strength-bar">
+                <div id="owner-strength-fill" class="strength-fill"></div>
+              </div>
+              <span id="owner-strength-text" class="strength-text"></span>
+            </div>
+          </div>
+
+          <!-- 用户密码 -->
+          <div class="password-group">
+            <label class="password-label">
+              用户密码 (可选)
+              <span class="password-hint">留空则只需所有者密码即可打开</span>
+            </label>
+            <div class="password-input-group">
+              <input type="password" id="user-password" placeholder="设置用户密码 (可选)" class="password-input">
+              <button id="toggle-user-password" class="btn-icon" title="显示/隐藏密码">👁️</button>
+            </div>
+            <div class="password-input-group">
+              <input type="password" id="user-password-confirm" placeholder="确认用户密码" class="password-input">
+              <button id="toggle-user-password-confirm" class="btn-icon" title="显示/隐藏密码">👁️</button>
+            </div>
+            <div id="user-password-strength" class="password-strength hidden">
+              <div class="strength-bar">
+                <div id="user-strength-fill" class="strength-fill"></div>
+              </div>
+              <span id="user-strength-text" class="strength-text"></span>
+            </div>
+          </div>
+
+          <div class="password-actions">
+            <button id="confirm-password" class="btn btn-primary">开始加密</button>
+            <button id="cancel-password" class="btn btn-secondary">取消</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 进度显示区域 -->
+      <section id="progress-section" class="progress-section hidden">
+        <div class="progress-container">
+          <h3 id="progress-title">处理中...</h3>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <p id="progress-message" class="progress-message"></p>
+        </div>
+      </section>
+
+      <!-- 结果显示区域 -->
+      <section id="result-section" class="result-section hidden">
+        <div class="result-container">
+          <div id="success-result" class="result-success hidden">
+            <div class="result-icon">✅</div>
+            <h3>操作成功</h3>
+            <p id="success-message"></p>
+            <button id="download-btn" class="btn btn-primary">下载文件</button>
+          </div>
+          
+          <div id="error-result" class="result-error hidden">
+            <div class="result-icon">❌</div>
+            <h3>操作失败</h3>
+            <p id="error-message"></p>
+            <button id="retry-btn" class="btn btn-warning">重试</button>
+          </div>
+          
+          <button id="new-operation-btn" class="btn btn-secondary">处理新文件</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="app-footer">
+      <p>基于 <a href="https://github.com/pdfcpu/pdfcpu" target="_blank">pdfcpu-wasm</a> 构建</p>
+      <!-- 开发测试按钮 -->
+      <button id="test-pdf-service" style="margin-top: 10px; padding: 5px 10px; background: #4299e1; color: white; border: none; border-radius: 4px; cursor: pointer;">测试 PDF 服务</button>
+    </footer>
+  </div>
+
+  <!-- 加载脚本 -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

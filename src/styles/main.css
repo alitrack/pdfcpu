@@ -1,0 +1,1015 @@
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 应用标题 */
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* 隐私保护说明 */
+.privacy-notice {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.privacy-notice p {
+  color: #2d3748;
+  font-weight: 500;
+}
+
+/* 主要内容区域 */
+.main-content {
+  flex: 1;
+  background: white;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* 通用工具类 */
+.hidden {
+  display: none !important;
+}
+
+/* 按钮样式 */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: #4299e1;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #3182ce;
+}
+
+.btn-success {
+  background: #48bb78;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #38a169;
+}
+
+.btn-warning {
+  background: #ed8936;
+  color: white;
+}
+
+.btn-warning:hover {
+  background: #dd6b20;
+}
+
+.btn-secondary {
+  background: #a0aec0;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #718096;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.btn-icon:hover {
+  background: rgba(0,0,0,0.1);
+}
+
+/* 文件上传区域 */
+.upload-section {
+  margin-bottom: 30px;
+}
+
+.upload-area {
+  border: 3px dashed #cbd5e0;
+  border-radius: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-area:hover {
+  border-color: #4299e1;
+  background: rgba(66, 153, 225, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.15);
+}
+
+.upload-area.drag-over {
+  border-color: #38a169;
+  background: rgba(56, 161, 105, 0.1);
+  transform: scale(1.02);
+  box-shadow: 0 12px 30px rgba(56, 161, 105, 0.2);
+}
+
+.upload-area.drag-over::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(56, 161, 105, 0.1) 50%, transparent 70%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.upload-area.processing {
+  border-color: #ed8936;
+  background: rgba(237, 137, 54, 0.05);
+  cursor: not-allowed;
+}
+
+.upload-area.error {
+  border-color: #e53e3e;
+  background: rgba(229, 62, 62, 0.05);
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.upload-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.upload-area:hover .upload-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.upload-area.drag-over .upload-icon {
+  transform: scale(1.2) rotate(-5deg);
+  animation: bounce 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+  0% { transform: scale(1.2) rotate(-5deg) translateY(0); }
+  100% { transform: scale(1.2) rotate(-5deg) translateY(-10px); }
+}
+
+.upload-area.processing .upload-icon {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.upload-area h2 {
+  color: #2d3748;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.upload-area p {
+  color: #718096;
+  margin-bottom: 20px;
+}
+
+/* 文件信息显示 */
+.file-info {
+  background: #f7fafc;
+  border-radius: 12px;
+  padding: 30px;
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.file-info.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.file-info h3 {
+  color: #2d3748;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+}
+
+.file-details {
+  margin-bottom: 25px;
+}
+
+.file-details {
+  display: grid;
+  gap: 12px;
+}
+
+.file-details p {
+  margin-bottom: 0;
+  color: #4a5568;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 6px;
+  border-left: 4px solid #4299e1;
+}
+
+.file-details p::before {
+  margin-right: 8px;
+  font-size: 1.2em;
+}
+
+.file-details p:nth-child(1)::before {
+  content: '📄';
+}
+
+.file-details p:nth-child(2)::before {
+  content: '📏';
+}
+
+.file-details p:nth-child(3)::before {
+  content: '🏷️';
+}
+
+.file-details strong {
+  color: #2d3748;
+  min-width: 80px;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* 密码输入区域 */
+.password-section {
+  margin-bottom: 30px;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.password-section.fade-in {
+  opacity: 1;
+  max-height: 70vh; /* 限制最大高度为视口高度的70% */
+}
+
+.password-container {
+  background: #f7fafc;
+  border-radius: 12px;
+  padding: 30px;
+  border: 2px solid #e2e8f0;
+  transform: translateY(-20px);
+  transition: transform 0.3s ease;
+  max-height: 65vh; /* 容器最大高度 */
+  overflow-y: auto; /* 添加垂直滚动条 */
+  overflow-x: hidden; /* 隐藏水平滚动条 */
+}
+
+.password-section.fade-in .password-container {
+  transform: translateY(0);
+}
+
+/* 自定义滚动条样式 */
+.password-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.password-container::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 4px;
+}
+
+.password-container::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.password-container::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Firefox 滚动条样式 */
+.password-container {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #e2e8f0;
+}
+
+.password-container h3 {
+  color: #2d3748;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.password-input-group {
+  display: flex;
+  margin-bottom: 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.password-input-group:focus-within {
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.password-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+  background: transparent;
+}
+
+.password-input.error {
+  background: rgba(229, 62, 62, 0.05);
+}
+
+.password-input-group.error {
+  border-color: #e53e3e;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* 密码强度指示器 */
+.password-strength {
+  margin-bottom: 20px;
+}
+
+.strength-bar {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.strength-fill {
+  height: 100%;
+  transition: all 0.3s ease;
+  border-radius: 3px;
+}
+
+.strength-fill.weak {
+  background: #f56565;
+}
+
+.strength-fill.fair {
+  background: #ed8936;
+}
+
+.strength-fill.good {
+  background: #48bb78;
+}
+
+.strength-fill.strong {
+  background: #38a169;
+}
+
+.strength-text {
+  font-size: 0.9rem;
+  color: #718096;
+  transition: color 0.2s ease;
+}
+
+.strength-text.weak {
+  color: #f56565;
+}
+
+.strength-text.fair {
+  color: #ed8936;
+}
+
+.strength-text.good {
+  color: #48bb78;
+}
+
+.strength-text.strong {
+  color: #38a169;
+}
+
+.strength-text.error {
+  color: #e53e3e;
+  font-weight: 500;
+}
+
+.password-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+  /* 确保按钮区域在滚动时有足够的空间 */
+  position: sticky;
+  bottom: 0;
+  background: #f7fafc;
+  margin-left: -30px;
+  margin-right: -30px;
+  margin-bottom: -30px;
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-bottom: 30px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.password-actions .btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.password-actions .btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.password-actions .btn.disabled:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 加密选项样式 */
+.encryption-options {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  /* 确保在滚动容器中有足够的间距 */
+  margin-top: 0;
+}
+
+.option-group {
+  margin-bottom: 20px;
+}
+
+.option-group:last-child {
+  margin-bottom: 0;
+}
+
+.option-label {
+  display: block;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.radio-group {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.radio-option:hover {
+  border-color: #4299e1;
+  background: rgba(66, 153, 225, 0.05);
+}
+
+.radio-option input[type="radio"] {
+  margin-right: 8px;
+  accent-color: #4299e1;
+}
+
+.radio-option input[type="radio"]:checked + span {
+  color: #4299e1;
+  font-weight: 600;
+}
+
+.radio-option:has(input[type="radio"]:checked) {
+  border-color: #4299e1;
+  background: rgba(66, 153, 225, 0.1);
+}
+
+/* 密码组样式 */
+.password-group {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+/* 最后一个密码组的底部间距 */
+.password-group:last-of-type {
+  margin-bottom: 20px;
+}
+
+.password-label {
+  display: block;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.password-hint {
+  font-weight: 400;
+  color: #718096;
+  font-size: 0.85rem;
+  display: block;
+  margin-top: 4px;
+}
+
+.password-group .password-input-group {
+  margin-bottom: 12px;
+}
+
+.password-group .password-input-group:last-of-type {
+  margin-bottom: 15px;
+}
+
+/* 密码匹配验证样式 */
+.password-input.match {
+  border-color: #48bb78;
+  background: rgba(72, 187, 120, 0.05);
+}
+
+.password-input.mismatch {
+  border-color: #f56565;
+  background: rgba(245, 101, 101, 0.05);
+}
+
+.password-match-indicator {
+  font-size: 0.85rem;
+  margin-top: 5px;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.password-match-indicator.match {
+  color: #38a169;
+  background: rgba(72, 187, 120, 0.1);
+}
+
+.password-match-indicator.mismatch {
+  color: #e53e3e;
+  background: rgba(245, 101, 101, 0.1);
+}
+
+/* 进度显示区域 */
+.progress-section {
+  margin-bottom: 30px;
+}
+
+.progress-container {
+  background: #f7fafc;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+}
+
+.progress-container h3 {
+  color: #2d3748;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4299e1, #667eea);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  animation: progress-animation 2s infinite;
+}
+
+@keyframes progress-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.progress-message {
+  color: #718096;
+  font-size: 0.9rem;
+}
+
+/* 结果显示区域 */
+.result-section {
+  margin-bottom: 30px;
+}
+
+.result-container {
+  background: #f7fafc;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+}
+
+.result-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.result-success h3 {
+  color: #38a169;
+  margin-bottom: 10px;
+}
+
+.result-error h3 {
+  color: #e53e3e;
+  margin-bottom: 10px;
+}
+
+.result-success p,
+.result-error p {
+  color: #4a5568;
+  margin-bottom: 20px;
+}
+
+#new-operation-btn {
+  margin-top: 15px;
+}
+
+/* 页脚 */
+.app-footer {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.app-footer a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  #app {
+    padding: 15px;
+  }
+  
+  .main-content {
+    padding: 25px;
+  }
+  
+  .app-header h1 {
+    font-size: 2rem;
+  }
+  
+  .upload-area {
+    padding: 40px 15px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .password-actions {
+    flex-direction: column;
+  }
+  
+  /* 移动设备上的密码容器调整 */
+  .password-container {
+    max-height: 60vh;
+    padding: 20px;
+  }
+  
+  .password-actions {
+    margin-left: -20px;
+    margin-right: -20px;
+    margin-bottom: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
+  }
+  
+  .radio-group {
+    flex-direction: column;
+  }
+  
+  .radio-option {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .main-content {
+    padding: 20px;
+  }
+  
+  .upload-area {
+    padding: 30px 10px;
+  }
+  
+  .upload-icon {
+    font-size: 3rem;
+  }
+  
+  /* 小屏幕设备上的密码容器进一步调整 */
+  .password-container {
+    max-height: 55vh;
+    padding: 15px;
+  }
+  
+  .password-actions {
+    margin-left: -15px;
+    margin-right: -15px;
+    margin-bottom: -15px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 15px;
+  }
+  
+  .encryption-options,
+  .password-group {
+    padding: 15px;
+  }
+}/* 解密模式特
+殊样式 */
+.password-group.decrypt-mode {
+  border-color: #ed8936;
+  background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%);
+}
+
+.password-group.decrypt-mode .password-label {
+  color: #c05621;
+}
+
+/* 解密提示样式 */
+.decryption-hint {
+  background: linear-gradient(135deg, #fef5e7 0%, #ffffff 100%);
+  border: 1px solid #f6ad55;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  animation: slideInFromTop 0.3s ease-out;
+}
+
+@keyframes slideInFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.decryption-hint .hint-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.decryption-hint .hint-content h4 {
+  color: #c05621;
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.decryption-hint .hint-content ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #744210;
+}
+
+.decryption-hint .hint-content li {
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.decryption-hint .hint-content li:last-child {
+  margin-bottom: 0;
+}
+
+/* 解密密码输入框特殊样式 */
+.decrypt-mode .password-input {
+  border-color: #f6ad55;
+  background: rgba(246, 173, 85, 0.05);
+}
+
+.decrypt-mode .password-input:focus {
+  border-color: #ed8936;
+  box-shadow: 0 0 0 3px rgba(237, 137, 54, 0.1);
+}
+
+.decrypt-mode .password-input-group:focus-within {
+  border-color: #ed8936;
+  box-shadow: 0 0 0 3px rgba(237, 137, 54, 0.1);
+}/* 加密
+状态显示样式 */
+.encryption-status {
+  border-left-color: #ed8936 !important;
+  background: linear-gradient(135deg, #fef5e7 0%, #ffffff 100%);
+  animation: slideInFromLeft 0.5s ease-out;
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.encryption-status.encrypted {
+  border-left-color: #f56565 !important;
+  background: linear-gradient(135deg, #fed7d7 0%, #ffffff 100%);
+}
+
+.encryption-status.not-encrypted {
+  border-left-color: #48bb78 !important;
+  background: linear-gradient(135deg, #c6f6d5 0%, #ffffff 100%);
+}
+
+.encryption-status::before {
+  content: '🔐';
+}
+
+.encryption-status.not-encrypted::before {
+  content: '🔓';
+}
+
+#encryption-status-text {
+  font-weight: 600;
+}
+
+.encryption-status.encrypted #encryption-status-text {
+  color: #c53030;
+}
+
+.encryption-status.not-encrypted #encryption-status-text {
+  color: #2f855a;
+}
+
+/* 操作按钮根据加密状态的样式调整 */
+.action-buttons .btn.recommended {
+  position: relative;
+  overflow: hidden;
+}
+
+.action-buttons .btn.recommended::after {
+  content: '推荐';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #4299e1;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 0 8px 0 8px;
+  font-weight: 600;
+}/* 禁用按钮样式 *
+/
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+  background: #a0aec0 !important;
+  color: #718096 !important;
+}
+
+.btn:disabled:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background: #a0aec0 !important;
+}
+
+/* 推荐按钮的动画效果 */
+.btn.recommended {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(66, 153, 225, 0.3);
+    transform: translateY(-1px);
+  }
+  100% {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+}
